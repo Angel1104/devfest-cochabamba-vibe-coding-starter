@@ -11,6 +11,22 @@ La app es la misma en todos lados. Lo único que cambia es **cómo se autentica 
 
 Requisitos comunes: una cuenta @gmail.com con los créditos canjeados, y un proyecto con facturación vinculada.
 
+## Enlaces del taller
+
+| Qué | Dónde |
+|---|---|
+| Canjear créditos (principal) | https://g.dev/credits/gdg-cochabamba-2 |
+| Canjear créditos (respaldo) | https://g.dev/credits/gdg-cochabamba-2-bkp |
+| Ruleta de temas | https://project-randomizer-102be.web.app/ |
+| Consola de Google Cloud (abre Cloud Shell con el icono `>_` arriba a la derecha) | https://console.cloud.google.com |
+| Facturación del proyecto | https://console.cloud.google.com/billing |
+| Instalar gcloud (solo local) | https://cloud.google.com/sdk/docs/install |
+| Repo | https://github.com/Angel1104/devfest-cochabamba-vibe-coding-starter |
+
+Los créditos solo se canjean con cuentas **@gmail.com personales** (una vez por cuenta), y son de **Vertex AI**, no de AI Studio.
+
+**Orden:** 1) canjear créditos → 2) abrir Cloud Shell (o terminal local) con esa misma cuenta → 3) `bash setup.sh` → 4) girar la ruleta → 5) construir.
+
 ---
 
 ## 1. Cloud Shell (lo más simple)

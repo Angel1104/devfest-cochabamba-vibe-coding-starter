@@ -27,7 +27,7 @@ uvicorn app:app --host 0.0.0.0 --port 8080
 ```
 </details>
 
-¿Local, Windows, Codespaces u otro entorno? Ver **[USO.md](USO.md)**.
+¿Local, Windows, Codespaces u otro entorno? Ver **[USO.md](USO.md)**. ¿Prefieres que tu asistente de IA lo haga todo? Usa el prompt de **[PROMPT.md](PROMPT.md)**.
 
 ## Qué editar
 - `index.html`: tu juego. Usa `askAI(prompt, {system, json})` para llamar a Gemini en vivo.
