@@ -27,6 +27,8 @@ uvicorn app:app --host 0.0.0.0 --port 8080
 ```
 </details>
 
+¿Local, Windows, Codespaces u otro entorno? Ver **[USO.md](USO.md)**.
+
 ## Qué editar
 - `index.html`: tu juego. Usa `askAI(prompt, {system, json})` para llamar a Gemini en vivo.
 - `app.py`: solo si necesitas más rutas. `/api/ai` es genérica.

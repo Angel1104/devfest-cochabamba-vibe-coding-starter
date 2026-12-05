@@ -51,7 +51,7 @@ except Exception as e:
     raise SystemExit(1)
 PY
 then
-  die "Gemini no respondió (mensaje arriba). 403 = permisos/facturación; 404 = modelo o región. Prueba: .venv/bin/python probe.py"
+  die "Gemini no respondió (mensaje arriba). "Reauthentication" = en local corre: gcloud auth application-default login. 403 = permisos/facturación. 404 = modelo o región (prueba: .venv/bin/python probe.py)."
 fi
 
 say "Todo listo ✅  Abre Web Preview → Preview on port 8080"
