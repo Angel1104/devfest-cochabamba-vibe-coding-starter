@@ -10,7 +10,7 @@ from google.genai import types
 from pydantic import BaseModel
 
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "TRUE")
-os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "us-central1")
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 app = FastAPI()
