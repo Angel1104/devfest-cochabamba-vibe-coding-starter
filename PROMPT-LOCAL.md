@@ -1,25 +1,21 @@
-# Prompts para tu asistente de IA
+# Prompt para IDE en tu computadora (VS Code, Antigravity, Cursor, Windsurf)
 
-Hay dos prompts. Elige según dónde trabajes:
-
-| Dónde | Prompt |
-|---|---|
-| **VS Code, Antigravity, Cursor, Windsurf** u otro IDE en tu computadora | [Prompt A](#prompt-a--ide-en-tu-computadora) (instala y configura todo) |
-| **Cloud Shell** (con Gemini CLI o el editor de Cloud Shell) | [Prompt B](#prompt-b--cloud-shell) |
+Instala lo que falte, te guía en el inicio de sesión, prepara el proyecto y construye el juego.
+Para Cloud Shell usa [PROMPT-CLOUDSHELL.md](PROMPT-CLOUDSHELL.md).
 
 ## Lo que tienes que hacer TÚ (el asistente no puede)
 
 1. **Canjear los créditos** con tu cuenta **@gmail.com personal** (no Workspace, no universitaria): https://g.dev/credits/gdg-cochabamba-2 (respaldo: https://g.dev/credits/gdg-cochabamba-2-bkp). Un canje por cuenta.
-2. **Iniciar sesión en Google Cloud** con esa misma cuenta. En Cloud Shell ya viene hecho. En tu computadora, el asistente ejecutará los comandos de login, pero **tú completas el inicio de sesión en el navegador** que se abre.
-3. **Usar un asistente con acceso a terminal** (modo agente), para que pueda ejecutar comandos. Si solo tienes un chat sin terminal, usa la guía manual de [USO.md](USO.md).
-4. **Aprobar las instalaciones**: el IDE te pedirá permiso antes de ejecutar comandos. Lee qué va a instalar y acepta.
-5. Tener el tema de la ruleta: https://project-randomizer-102be.web.app/
+2. **Completar el inicio de sesión en el navegador.** El asistente ejecuta los comandos de login de Google Cloud, pero el navegador que se abre lo completas tú, con esa misma cuenta.
+3. **Usar el asistente en modo agente con acceso a terminal.** Si solo tienes un chat sin terminal, usa la guía manual de [USO.md](USO.md).
+4. **Aprobar las instalaciones**: el IDE pedirá permiso antes de ejecutar comandos. Lee qué va a instalar y acepta.
+5. **Tener el tema** de la ruleta: https://project-randomizer-102be.web.app/
 
----
+## Cómo usarlo
 
-## Prompt A — IDE en tu computadora
-
-Abre una **carpeta vacía** en tu IDE, abre el chat del asistente en modo agente, reemplaza `TU_TEMA` y pega:
+1. Abre una **carpeta vacía** en tu IDE.
+2. Abre el chat del asistente en modo agente.
+3. Reemplaza `TU_TEMA` en el prompt y pégalo.
 
 ```text
 Quiero montar y construir un juego web con IA en esta carpeta. Hazlo tú ejecutando los comandos en la terminal, paso a paso. Antes de instalar cualquier cosa, dime qué vas a instalar y espera mi confirmación. Si algo requiere que yo haga algo en el navegador, dímelo claramente y espera.
@@ -61,41 +57,6 @@ Si necesitas rutas nuevas en app.py, añádelas sin romper /api/ai.
 
 Al terminar, dime cómo abrirlo (http://localhost:8080) y cómo volver a levantarlo otro día.
 ```
-
----
-
-## Prompt B — Cloud Shell
-
-Abre Cloud Shell con tu @gmail.com (ya estás autenticado), selecciona tu proyecto con créditos, inicia el asistente (Gemini CLI) y pega:
-
-```text
-Quiero montar y construir un juego web con IA. Hazlo tú ejecutando los comandos, paso a paso.
-
-PARTE 1 — Setup
-1. Clona https://github.com/Angel1104/devfest-cochabamba-vibe-coding-starter.git en una carpeta "juego" y entra en ella.
-2. Lee README.md y USO.md.
-3. Ejecuta `bash setup.sh`. Debe terminar con una llamada real a Gemini que responde.
-4. Si algo falla, diagnostica con el mensaje real; nunca inventes uno. Reglas:
-   - Solo Vertex AI con el SDK google-genai. NO AI Studio ni API keys.
-   - GOOGLE_CLOUD_LOCATION debe ser "global".
-   - Si hay 404 de modelo, corre `.venv/bin/python probe.py` y usa la combinación que diga OK.
-   - Si falta proyecto o facturación, dime exactamente qué hacer yo; no toques otros proyectos.
-5. No guardes claves en el repo. No hagas commit de .env.
-
-PARTE 2 — El juego
-Tema: TU_TEMA
-
-Reemplaza la tarjeta "Demo" de index.html por un juego completo sobre ese tema, en un solo index.html.
-- Al menos una llamada en vivo a Gemini con askAI() (diálogos de enemigos, eventos o desafíos generados en tiempo real).
-- Si la llamada falla, muestra el error real con un botón de reintentar. No inventes respuestas de respaldo.
-- Que se vea bien en proyector y se entienda sin instrucciones.
-- Mantén la tarjeta "Probar Gemini" arriba.
-Tengo unos 50 minutos: primero una versión jugable mínima, pruébala, y luego mejórala.
-
-Al terminar, dime cómo abrirlo (Web Preview → puerto 8080).
-```
-
----
 
 ## Si el asistente se atasca
 Pégale el mensaje de error completo. Si sigue sin avanzar, usa la guía manual de [USO.md](USO.md).
