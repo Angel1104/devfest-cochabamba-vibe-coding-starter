@@ -5,9 +5,9 @@ Para un IDE en tu computadora usa [PROMPT-LOCAL.md](PROMPT-LOCAL.md).
 
 ## Lo que tienes que hacer TÚ (el asistente no puede)
 
-1. **Canjear los créditos** con tu cuenta **@gmail.com personal** (no Workspace, no universitaria): https://g.dev/credits/gdg-cochabamba-2 (respaldo: https://g.dev/credits/gdg-cochabamba-2-bkp). Un canje por cuenta.
+1. **Canjear los créditos** con tu cuenta **@gmail.com personal** (no Workspace, no universitaria): https://g.dev/credits/gdg-cochabamba-2. Un canje por cuenta.
 2. **Abrir Cloud Shell** con esa misma cuenta (https://console.cloud.google.com, icono `>_` arriba a la derecha) y **seleccionar tu proyecto con créditos**: `gcloud config set project TU_ID`.
-3. **Tener el tema** de la ruleta: https://project-randomizer-102be.web.app/
+3. **Tener el tema** que se asigna al frente durante el taller
 
 ## Cómo usarlo
 

@@ -5,11 +5,11 @@ Para Cloud Shell usa [PROMPT-CLOUDSHELL.md](PROMPT-CLOUDSHELL.md).
 
 ## Lo que tienes que hacer TÚ (el asistente no puede)
 
-1. **Canjear los créditos** con tu cuenta **@gmail.com personal** (no Workspace, no universitaria): https://g.dev/credits/gdg-cochabamba-2 (respaldo: https://g.dev/credits/gdg-cochabamba-2-bkp). Un canje por cuenta.
+1. **Canjear los créditos** con tu cuenta **@gmail.com personal** (no Workspace, no universitaria): https://g.dev/credits/gdg-cochabamba-2. Un canje por cuenta.
 2. **Completar el inicio de sesión en el navegador.** El asistente ejecuta los comandos de login de Google Cloud, pero el navegador que se abre lo completas tú, con esa misma cuenta.
 3. **Usar el asistente en modo agente con acceso a terminal.** Si solo tienes un chat sin terminal, usa la guía manual de [USO.md](USO.md).
 4. **Aprobar las instalaciones**: el IDE pedirá permiso antes de ejecutar comandos. Lee qué va a instalar y acepta.
-5. **Tener el tema** de la ruleta: https://project-randomizer-102be.web.app/
+5. **Tener el tema** que se asigna al frente durante el taller
 
 ## Cómo usarlo
 
