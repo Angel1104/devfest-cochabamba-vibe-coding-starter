@@ -1,6 +1,6 @@
 # Base Vibe Coding — DevFest Cochabamba 2026
 
-Backend FastAPI + `google-genai` sobre **Vertex AI** (`gemini-2.5-flash`). Frontend en un solo `index.html`.
+Backend FastAPI + `google-genai` sobre **Vertex AI** (`gemini-3.8-flash`). Frontend en un solo `index.html`.
 
 ## Cloud Shell (recomendado)
 
@@ -23,6 +23,7 @@ Abre **Web Preview → Preview on port 8080** y pulsa **Probar Gemini**. Si ves 
 ## Errores comunes
 | Síntoma | Causa |
 |---|---|
+| `404 NOT_FOUND` del modelo | Modelo retirado o no disponible en la región. Cambia `GEMINI_MODEL` en `.env` (p. ej. `gemini-3.5-flash-lite`) o prueba `GOOGLE_CLOUD_LOCATION=global`. `gemini-2.5-flash` se retiró en Vertex el 20-oct-2026 |
 | `Falta GOOGLE_CLOUD_PROJECT` | `.env` sin completar |
 | `403` / `PERMISSION_DENIED` | Proyecto sin créditos/facturación, o API Vertex AI no habilitada |
 | `Reauthentication` / `credentials` | Fuera de Cloud Shell: `gcloud auth application-default login` |
