@@ -25,6 +25,7 @@ Abre **Web Preview → Preview on port 8080** y pulsa **Probar Gemini**. Si ves 
 |---|---|
 | `404 NOT_FOUND` del modelo | Modelo retirado o no disponible en la región. Cambia `GEMINI_MODEL` en `.env` (p. ej. `gemini-3.5-flash-lite`) o prueba `GOOGLE_CLOUD_LOCATION=global`. `gemini-2.5-flash` se retiró en Vertex el 20-oct-2026 |
 | `Falta GOOGLE_CLOUD_PROJECT` | `.env` sin completar |
+| No sé qué modelo funciona | `python probe.py` prueba modelos y regiones y dice cuál responde |
 | `403` / `PERMISSION_DENIED` | Proyecto sin créditos/facturación, o API Vertex AI no habilitada |
 | `Reauthentication` / `credentials` | Fuera de Cloud Shell: `gcloud auth application-default login` |
 | Créditos rechazados | Solo cuentas @gmail.com personales, un canje por cuenta |
