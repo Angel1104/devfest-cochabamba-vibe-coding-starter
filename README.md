@@ -4,8 +4,20 @@ Backend FastAPI + `google-genai` sobre **Vertex AI** (`gemini-3.8-flash`). Front
 
 ## Cloud Shell (recomendado)
 
+Con tu proyecto de créditos ya seleccionado (`gcloud config set project TU_ID` si hace falta):
+
 ```bash
 git clone https://github.com/Angel1104/devfest-cochabamba-vibe-coding-starter.git base && cd base
+bash setup.sh
+```
+
+`setup.sh` comprueba proyecto y facturación, habilita Vertex AI, crea el venv, escribe el `.env`, hace una llamada real a Gemini y, si responde, lanza el servidor en el puerto 8080. Puedes volver a correrlo sin problema.
+
+Abre **Web Preview → Preview on port 8080** y pulsa **Probar Gemini**.
+
+<details><summary>Paso a paso manual</summary>
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
@@ -13,8 +25,7 @@ sed -i "s/tu-id-de-proyecto-gcp/$(gcloud config get-value project)/" .env
 gcloud services enable aiplatform.googleapis.com
 uvicorn app:app --host 0.0.0.0 --port 8080
 ```
-
-Abre **Web Preview → Preview on port 8080** y pulsa **Probar Gemini**. Si ves ✅, ya puedes construir tu juego.
+</details>
 
 ## Qué editar
 - `index.html`: tu juego. Usa `askAI(prompt, {system, json})` para llamar a Gemini en vivo.
