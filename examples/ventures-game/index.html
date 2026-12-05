@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventures — sobrevive 12 meses</title>
+<style>
+  :root { --bg:#0e1116; --card:#171c24; --line:#2a3240; --txt:#e6e9ef; --mut:#8b95a7; --acc:#6ee7b7; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.5 system-ui,sans-serif; display:flex; justify-content:center; padding:24px 12px; }
+  main { width:100%; max-width:720px; }
+  h1 { margin:0 0 4px; font-size:28px; letter-spacing:-.5px; }
+  h1 span { color:var(--acc); }
+  .sub { color:var(--mut); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media(min-width:560px){ .stats{ grid-template-columns:repeat(4,1fr);} }
+  .stat label { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; }
+  .stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:4px; }
+  .bar i { display:block; height:100%; background:var(--acc); transition:width .4s; }
+  .bar i.low { background:var(--bad); }
+  .month { color:var(--mut); font-size:13px; margin-bottom:6px; }
+  h2 { margin:0 0 8px; font-size:22px; }
+  .story { color:#cfd5e1; margin:0 0 16px; }
+  .choice { display:block; width:100%; text-align:left; background:#1d2430; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; font:inherit; cursor:pointer; transition:border-color .15s, transform .1s; }
+  .choice:hover { border-color:var(--acc); transform:translateY(-1px); }
+  .choice:disabled { opacity:.5; cursor:wait; transform:none; }
+  .btn { background:var(--acc); color:#06281c; border:0; border-radius:10px; padding:12px 20px; font:600 16px system-ui; cursor:pointer; }
+  .loading { color:var(--mut); animation:pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity:.4; } }
+  .err { color:var(--bad); white-space:pre-wrap; word-break:break-word; }
+  .delta { font-size:13px; color:var(--mut); margin-top:12px; }
+  .up { color:var(--acc); } .down { color:var(--bad); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ven<span>tures</span></h1>
+  <p class="sub">Eres fundador/a. Sobrevive 12 meses sin quedarte sin caja ni sin equipo. Cada evento lo escribe Gemini en tiempo real.</p>
+
+  <div class="card stats" id="stats"></div>
+  <div class="card" id="stage"></div>
+</main>
+
+<script>
+const START = { month:1, cash:500, morale:70, product:20, traction:5 };
+const BURN = 40, MAX_MONTH = 12;
+let state, history, lastDelta = "";
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.forEach(k => n.append(k));
+  return n;
+};
+
+function renderStats() {
+  const defs = [
+    ["Caja", `$${state.cash}k`, clamp(state.cash / 5, 0, 100), state.cash < 120],
+    ["Moral", state.morale, state.morale, state.morale < 25],
+    ["Producto", state.product, state.product, false],
+    ["Tracción", state.traction, state.traction, false],
+  ];
+  $("stats").replaceChildren(...defs.map(([l, v, pct, low]) =>
+    el("div", { className: "stat" },
+      el("label", { textContent: l }),
+      el("b", { textContent: v }),
+      el("div", { className: "bar" }, el("i", { className: low ? "low" : "", style: `width:${pct}%` })))));
+}
+
+async function api(body) {
+  const r = await fetch("/api/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) {
+    let d = r.statusText;
+    try { d = (await r.json()).detail || d; } catch {}
+    throw new Error(d);
+  }
+  return r.json();
+}
+
+function showError(e, retry) {
+  $("stage").replaceChildren(
+    el("p", { className: "err", textContent: "Error al llamar a /api/ai:\n" + e.message }),
+    el("button", { className: "btn", textContent: "Reintentar", onclick: retry }));
+}
+
+async function nextEvent() {
+  renderStats();
+  $("stage").replaceChildren(el("p", { className: "loading", textContent: "Gemini está escribiendo tu próxima crisis…" }));
+  try {
+    const ev = await api({ mode: "event", state, history });
+    renderEvent(ev);
+  } catch (e) { showError(e, nextEvent); }
+}
+
+function renderEvent(ev) {
+  const nodes = [
+    el("div", { className: "month", textContent: `Mes ${state.month} de ${MAX_MONTH}` }),
+    el("h2", { textContent: ev.title }),
+    el("p", { className: "story", textContent: ev.story }),
+    ...ev.choices.map(c => el("button", { className: "choice", textContent: c.text, onclick: () => choose(ev, c) })),
+  ];
+  if (lastDelta) nodes.push(el("div", { className: "delta", textContent: lastDelta }));
+  $("stage").replaceChildren(...nodes);
+}
+
+function fmt(label, n) { return n ? `${label} ${n > 0 ? "+" : ""}${n}` : ""; }
+
+function choose(ev, c) {
+  document.querySelectorAll(".choice").forEach(b => b.disabled = true);
+  const f = c.effects;
+  state.cash += f.cash - BURN;
+  state.morale = clamp(state.morale + f.morale, 0, 100);
+  state.product = clamp(state.product + f.product, 0, 100);
+  state.traction = clamp(state.traction + f.traction, 0, 100);
+  lastDelta = [fmt("Caja", f.cash - BURN), fmt("Moral", f.morale), fmt("Producto", f.product), fmt("Tracción", f.traction)].filter(Boolean).join(" · ") + " (incluye gasto fijo de $40k)";
+  history.push(`${ev.title}: eligió "${c.text}"`);
+  state.month++;
+
+  let outcome = "";
+  if (state.cash <= 0) { state.cash = 0; outcome = "cash"; }
+  else if (state.morale <= 0) outcome = "morale";
+  else if (state.traction >= 100 || state.month > MAX_MONTH) outcome = state.traction >= 60 ? "win" : "survived";
+  renderStats();
+  outcome ? finish(outcome) : nextEvent();
+}
+
+async function finish(outcome) {
+  const titles = { win:"🚀 Serie A conseguida", survived:"😮‍💨 Sobreviviste, pero sin gloria", cash:"💸 Quiebra", morale:"🏃 El equipo renunció" };
+  $("stage").replaceChildren(el("h2", { textContent: titles[outcome] }), el("p", { className: "loading", textContent: "Redactando epílogo…" }));
+  let epi = null, err = null;
+  try { epi = await api({ mode: "epilogue", state: { ...state, month: Math.min(state.month, MAX_MONTH) }, history, outcome }); }
+  catch (e) { err = e; }
+  const nodes = [el("h2", { textContent: titles[outcome] })];
+  if (epi) nodes.push(el("p", { className: "story", textContent: epi.story }));
+  if (err) nodes.push(el("p", { className: "err", textContent: "No se pudo generar el epílogo: " + err.message }));
+  nodes.push(el("div", { className: "delta", textContent: `Final — Caja $${state.cash}k · Moral ${state.morale} · Producto ${state.product} · Tracción ${state.traction}` }),
+             el("p", {}, el("button", { className: "btn", textContent: "Jugar de nuevo", onclick: start })));
+  $("stage").replaceChildren(...nodes);
+}
+
+function start() { state = { ...START }; history = []; lastDelta = ""; nextEvent(); }
+start();
+</script>
+</body>
+</html>

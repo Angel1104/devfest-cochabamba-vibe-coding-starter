@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Vibe Coding — DevFest Cochabamba 2026</title>
+<style>
+  body { margin:0; background:#0e1116; color:#e6e9ef; font:16px/1.5 system-ui,sans-serif; display:flex; justify-content:center; padding:24px 12px; }
+  main { width:100%; max-width:640px; }
+  h1 { margin:0 0 4px; } .sub { color:#8b95a7; margin:0 0 20px; }
+  .card { background:#171c24; border:1px solid #2a3240; border-radius:14px; padding:20px; margin-bottom:16px; }
+  button { background:#6ee7b7; color:#06281c; border:0; border-radius:10px; padding:10px 18px; font:600 15px system-ui; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  #status { margin-top:10px; white-space:pre-wrap; word-break:break-word; }
+  .ok { color:#6ee7b7; } .bad { color:#f87171; }
+  #enemy { font-size:64px; text-align:center; user-select:none; }
+  #hp { height:10px; background:#2a3240; border-radius:5px; overflow:hidden; margin:8px 0; }
+  #hp i { display:block; height:100%; background:#f87171; transition:width .3s; }
+  #taunt { min-height:3em; text-align:center; font-style:italic; color:#cfd5e1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎮 Base Vibe Coding</h1>
+  <p class="sub">Proyecto base conectado a Vertex AI. Reemplaza la sección “Demo” por TU juego.</p>
+
+  <div class="card">
+    <b>1. Prueba de conexión</b><br>
+    <button id="btnHealth">Probar Gemini</button>
+    <div id="status"></div>
+  </div>
+
+  <!-- ====== DEMO: borra o reemplaza esta tarjeta por tu juego ====== -->
+  <div class="card">
+    <b>2. Demo: enemigo con diálogos en vivo</b>
+    <div id="enemy">👾</div>
+    <div id="hp"><i style="width:100%"></i></div>
+    <div id="taunt">Pulsa “Atacar”.</div>
+    <div style="text-align:center"><button id="btnHit">Atacar</button></div>
+  </div>
+  <!-- =============================================================== -->
+</main>
+
+<script>
+/** Llama a Gemini vía tu backend. Úsala desde cualquier parte de tu juego.
+ *  askAI("prompt", { system: "rol de la IA", json: true|false }) → string */
+async function askAI(prompt, { system = "", json = false } = {}) {
+  const r = await fetch("/api/ai", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, system, json_mode: json }),
+  });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body.text;
+}
+
+// ---- 1. Prueba de conexión
+const status = document.getElementById("status");
+document.getElementById("btnHealth").onclick = async (e) => {
+  e.target.disabled = true; status.className = ""; status.textContent = "Llamando a Gemini…";
+  try {
+    const r = await fetch("/api/health");
+    const b = await r.json();
+    if (!r.ok) throw new Error(b.detail || r.statusText);
+    status.className = "ok";
+    status.textContent = `✅ Conectado — ${b.model} · proyecto ${b.project} · ${b.location} · ${b.ms} ms · respuesta: ${b.reply}`;
+  } catch (err) { status.className = "bad"; status.textContent = "❌ " + err.message; }
+  e.target.disabled = false;
+};
+
+// ---- 2. Demo
+let hp = 100;
+const hpBar = document.querySelector("#hp i"), taunt = document.getElementById("taunt");
+document.getElementById("btnHit").onclick = async (e) => {
+  e.target.disabled = true;
+  hp = Math.max(0, hp - 20);
+  hpBar.style.width = hp + "%";
+  taunt.textContent = "…";
+  try {
+    taunt.textContent = await askAI(
+      `Te acaban de golpear. Te queda ${hp}% de vida. Di UNA frase corta (máx. 15 palabras).`,
+      { system: "Eres un villano de videojuego arrogante y gracioso. Hablas en español." });
+  } catch (err) { taunt.textContent = "❌ " + err.message; }
+  if (hp === 0) { hp = 100; hpBar.style.width = "100%"; }
+  e.target.disabled = false;
+};
+</script>
+</body>
+</html>
