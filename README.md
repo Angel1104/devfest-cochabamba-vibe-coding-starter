@@ -5,7 +5,7 @@ Backend FastAPI + `google-genai` sobre **Vertex AI** (`gemini-2.5-flash`). Front
 ## Cloud Shell (recomendado)
 
 ```bash
-git clone <URL_DEL_REPO> base && cd base
+git clone https://github.com/Angel1104/devfest-cochabamba-vibe-coding-starter.git base && cd base
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
